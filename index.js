@@ -136,4 +136,11 @@ client.once('ready', async () => {
   if (BIOME_CHANNEL_ID) await backfill(BIOME_CHANNEL_ID, handleBiome);
 });
 
-client.login(DISCORD_TOKEN);
+// sanitize token: strip ALL whitespace/newlines (Discord tokens never contain any)
+const TOKEN = (DISCORD_TOKEN || '').replace(/\s+/g, '');
+console.log('TOKEN check -> raw length:', (DISCORD_TOKEN || '').length, '| clean length:', TOKEN.length);
+if (!TOKEN) {
+  console.error('!! DISCORD_TOKEN is EMPTY. Set it in Railway -> Variables (single line, no quotes).');
+  process.exit(1);
+}
+client.login(TOKEN);
